@@ -1,6 +1,12 @@
 {
- "updated": 1796856791943,
+ "updated": 1796857367994,
  "entries": [
+  {
+   "id": 1796857367994,
+   "time": "2026-12-09T23:02:47.994510+00:00",
+   "title": "Stream fixed",
+   "text": "The live screen stream is working again. Reload https://jonarjeo.github.io/stream/ in the car."
+  },
   {
    "id": 1796856791943,
    "time": "2026-12-09T22:53:11.943590+00:00",
