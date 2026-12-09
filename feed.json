@@ -1,6 +1,12 @@
 {
- "updated": 1796855360272,
+ "updated": 1796855424241,
  "entries": [
+  {
+   "id": 1796855424241,
+   "time": "2026-12-09T22:30:24.241678+00:00",
+   "title": "Life map",
+   "text": "One reload fixed it: the map now draws. Claude asks which tangle to fix first."
+  },
   {
    "id": 1796855360272,
    "time": "2026-12-09T22:29:20.272224+00:00",
