@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Car Screen</title>
+<style>
+:root{--bg:#0a0a0a;--fg:#f2f2f2;--muted:#9a9a9a;--accent:#3dd68c;--card:#161616;--border:#2a2a2a;--warn:#ffb020}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100vh;padding:2.5vh 3vw}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2vh;gap:1rem}
+h1{font-size:clamp(28px,3.5vw,48px);font-weight:700;margin:0;letter-spacing:-.02em}
+.badge{font-size:clamp(16px,1.8vw,22px);padding:.5rem 1rem;border-radius:999px;background:var(--card);border:2px solid var(--border);color:var(--muted)}
+.badge.ok{color:var(--accent);border-color:var(--accent)}.badge.wait{color:var(--warn);border-color:var(--warn)}
+#hero{display:none;width:100%;max-height:50vh;object-fit:contain;border-radius:16px;margin-bottom:1.25rem;background:#111}
+#messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1.25rem;padding-bottom:2rem;-webkit-overflow-scrolling:touch}
+.msg{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:clamp(1.25rem,2.5vw,2rem);animation:fadeIn .35s ease}
+.msg.new{border-color:var(--accent)}
+.msg-title{font-size:clamp(22px,2.8vw,36px);font-weight:700;margin:0 0 .5rem;color:var(--accent)}
+.msg-text{font-size:clamp(26px,3.5vw,48px);font-weight:500;line-height:1.35;margin:0;white-space:pre-wrap;word-break:break-word}
+.msg-image{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:16px;margin:.75rem 0 1rem;background:#111}
+.msg-time{margin-top:.75rem;font-size:clamp(14px,1.5vw,20px);color:var(--muted)}
+.empty{margin:auto;text-align:center;color:var(--muted);font-size:clamp(22px,2.5vw,32px)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style></head><body>
+<header><h1>Car Screen</h1><div id="status" class="badge wait">Connecting…</div></header>
+<img id="hero" alt="">
+<div id="messages"><div class="empty">Waiting for messages…</div></div>
+<script>
+var lastSig=null,first=true;
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+function fmt(t){try{return new Date(t).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+function render(entries){
+  var box=document.getElementById('messages'),hero=document.getElementById('hero');
+  if(!entries.length){box.innerHTML='<div class="empty">Waiting for messages…</div>';hero.style.display='none';return}
+  var latestImg=null;
+  for(var i=0;i<entries.length;i++){if(entries[i].image){latestImg=entries[i].image;break}}
+  if(latestImg){hero.src=latestImg;hero.style.display='block'}else{hero.style.display='none'}
+  box.innerHTML=entries.map(function(e,i){
+    return '<div class="msg'+(i===0&&!first?' new':'')+'">'+
+      (e.title?'<div class="msg-title">'+esc(e.title)+'</div>':'')+
+      (e.text?'<p class="msg-text">'+esc(e.text)+'</p>':'')+
+      (e.image&&e.image!==latestImg?'<img class="msg-image" src="'+esc(e.image)+'" alt="">':'')+
+      '<div class="msg-time">'+esc(fmt(e.time))+'</div></div>'}).join('');
+}
+function poll(){
+  var st=document.getElementById('status');
+  fetch('feed.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    st.textContent='Live';st.className='badge ok';
+    var sig=JSON.stringify(d.entries||[]);
+    if(sig!==lastSig){render(d.entries||[]);lastSig=sig;first=false}
+  }).catch(function(){st.textContent='Offline';st.className='badge wait'});
+}
+poll();setInterval(poll,5000);
+</script></body></html>
