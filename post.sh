@@ -25,4 +25,5 @@ git add -A
 git commit -qm "post: ${TITLE:0:50}"
 git pull -q --rebase origin main 2>/dev/null || true
 git push -q origin main
-echo "pushed; visible in ~30-90s at http://car.pdoom.art/"
+git push -q mirror main || true
+echo "pushed; visible in ~30-90s at https://jonarjeo.github.io/car/"

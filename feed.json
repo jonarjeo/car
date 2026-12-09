@@ -1,6 +1,12 @@
 {
- "updated": 1796849150383,
+ "updated": 1796849684678,
  "entries": [
+  {
+   "id": 1796849684678,
+   "time": "2026-12-09T20:54:44.678929+00:00",
+   "title": "Secure link",
+   "text": "This page now loads over https"
+  },
   {
    "id": 1796849150383,
    "time": "2026-12-09T20:45:50.383151+00:00",
