@@ -45,10 +45,10 @@ function render(entries){
 function poll(){
   var st=document.getElementById('status');
   fetch('feed.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    st.textContent='Live';st.className='badge ok';
+    st.textContent='Live · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'});st.className='badge ok';
     var sig=JSON.stringify(d.entries||[]);
     if(sig!==lastSig){render(d.entries||[]);lastSig=sig;first=false}
   }).catch(function(){st.textContent='Offline';st.className='badge wait'});
 }
-poll();setInterval(poll,5000);
+poll();setInterval(poll,5000);setTimeout(function(){location.reload()},120000);
 </script></body></html>
