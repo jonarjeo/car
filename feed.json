@@ -1,6 +1,12 @@
 {
- "updated": 1796850522162,
+ "updated": 1796850571343,
  "entries": [
+  {
+   "id": 1796850571343,
+   "time": "2026-12-09T21:09:31.343239+00:00",
+   "title": "Fixed refresh",
+   "text": "Badge now shows the last check time"
+  },
   {
    "id": 1796850522162,
    "time": "2026-12-09T21:08:42.162398+00:00",
