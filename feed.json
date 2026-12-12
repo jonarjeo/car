@@ -1,6 +1,12 @@
 {
- "updated": 1797052018666,
+ "updated": 1797077403835,
  "entries": [
+  {
+   "id": 1797077403835,
+   "time": "2026-12-12T12:10:03.835601+00:00",
+   "title": "Stream back",
+   "text": "Restarted the stream after a reboot. Reload jonarjeo.github.io/stream (PIN may be needed). Desktop is empty; say if you want Claude reopened."
+  },
   {
    "id": 1797052018666,
    "time": "2026-12-12T05:06:58.666917+00:00",
