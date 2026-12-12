@@ -1,6 +1,12 @@
 {
- "updated": 1796857367994,
+ "updated": 1797052018666,
  "entries": [
+  {
+   "id": 1797052018666,
+   "time": "2026-12-12T05:06:58.666917+00:00",
+   "title": "HTTPS check ended",
+   "text": "car.pdoom.art never got its certificate. Keep using https://jonarjeo.github.io/car/"
+  },
   {
    "id": 1796857367994,
    "time": "2026-12-09T23:02:47.994510+00:00",
